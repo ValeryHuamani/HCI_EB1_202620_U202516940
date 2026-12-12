@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal | Con Experiencia</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="header-bar">
+    <div class="header-inner">
+      <div class="marca">
+        <div class="logo-circulo">🌿</div>
+        <div>
+          <h1>HUERTO VECINAL</h1>
+          <p>Segmento 2 · Líderes con Experiencia de Cultivo</p>
+        </div>
+      </div>
+
+      <button class="btn-hamburguesa" onclick="toggleMenuHamburguesa()" aria-label="Menú">☰</button>
+
+      <nav class="nav-index" id="navIndex">
+        <a href="index.html" class="nav-link">1. Mantenimiento</a>
+        <a href="index2.html" class="nav-link activo">2. Con Experiencia</a>
+        <a href="index3.html" class="nav-link">3. Disponibilidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="buscador-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Buscar por nombre, día lunes, fecha u hora..." onkeyup="buscarEnPagina(this.value)">
+    </div>
+
+    <div class="menu-largo" id="menuLargo">
+      <button class="tab-btn activa" onclick="abrirSeccion('secDisponibilidadLider', this)">📋 Disponibilidad de Personas</button>
+    </div>
+
+    <section id="secDisponibilidadLider" class="seccion-panel visible">
+      <div class="cabecera-seccion">
+        <h2>Disponibilidad de Personas (Lunes y Semana)</h2>
+        <p>Listado completo de personas disponibles junto a su fecha y hora, incluidos los voluntarios del Segmento 3.</p>
+      </div>
+
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Persona</th>
+              <th>Día</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTablaLideres"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Círculo inferior de Consultas IA -->
+  <button class="btn-circulo-ia" onclick="toggleChatConsultas()" title="Abrir consultas">
+    <span style="font-size:1.25rem;">💬</span>
+    <span>Consultas</span>
+  </button>
+
+  <div class="caja-chat-ia" id="cajaChatIA">
+    <div class="chat-top">
+      <span>🌱 Asistente de Consultas</span>
+      <button onclick="toggleChatConsultas()" style="background:none;border:none;color:white;font-size:1.1rem;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-cuerpo" id="chatCuerpo">
+      <div class="burbuja-ia">¡Hola! Escribe cualquier duda sobre riego, abono, plantas o horarios del huerto y te respondo al instante.</div>
+    </div>
+    <div class="chat-pie">
+      <input type="text" id="campoPreguntaIA" placeholder="Escribe tu duda aquí..." onkeypress="if(event.key==='Enter') enviarPreguntaIA()">
+      <button onclick="enviarPreguntaIA()">Enviar</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

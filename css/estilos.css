@@ -1,0 +1,760 @@
+/* ==========================================================================
+   HUERTO VECINAL - HOJA DE ESTILOS PRINCIPAL
+   Distribución visual: 60% Blanco | 30% Verde | 10% Gris
+   ========================================================================== */
+
+:root {
+  --blanco: #ffffff;
+  --blanco-fondo: #fcfdfc;
+  --verde-oscuro: #1b5e20;
+  --verde-principal: #2e7d32;
+  --verde-medio: #43a047;
+  --verde-suave: #e8f5e9;
+  --verde-borde: #b9dec0;
+  --gris-suave: #f1f3f2;
+  --gris-borde: #d8deda;
+  --gris-texto: #616763;
+  --gris-inactivo: #9aa19c;
+  --texto: #1f2421;
+  --sombra: 0 4px 14px rgba(27, 94, 32, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--blanco);
+  color: var(--texto);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* --- ENCABEZADO SUPERIOR --- */
+.header-bar {
+  background-color: var(--blanco);
+  border-bottom: 3px solid var(--verde-principal);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-circulo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.marca h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--verde-oscuro);
+  letter-spacing: 0.6px;
+  line-height: 1.1;
+}
+
+.marca p {
+  font-size: 0.84rem;
+  color: var(--gris-texto);
+  margin-top: 2px;
+}
+
+/* Navegación entre los 3 Index */
+.nav-index {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  text-decoration: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--gris-suave);
+  color: var(--texto);
+  border: 1px solid var(--gris-borde);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--verde-suave);
+  border-color: var(--verde-principal);
+  color: var(--verde-oscuro);
+}
+
+.nav-link.activo {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border-color: var(--verde-principal);
+}
+
+/* Botón Hamburguesa (visible en celular) */
+.btn-hamburguesa {
+  display: none;
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.contenedor {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* --- RECUADRO DE BÚSQUEDA (10% Gris) --- */
+.buscador-box {
+  background-color: var(--gris-suave);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.buscador-box span {
+  font-size: 1.15rem;
+}
+
+.buscador-box input {
+  width: 100%;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.96rem;
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.buscador-box input:focus {
+  border-color: var(--verde-principal);
+}
+
+/* --- MENÚ LARGO DE OPCIONES (30% Verde) --- */
+.menu-largo {
+  display: flex;
+  background-color: var(--verde-suave);
+  border: 1px solid var(--verde-borde);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: var(--sombra);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  border-right: 1px solid var(--verde-borde);
+  background: transparent;
+  color: var(--verde-oscuro);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tab-btn:last-child {
+  border-right: none;
+}
+
+.tab-btn:hover {
+  background-color: #d7eed9;
+}
+
+.tab-btn.activa {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+}
+
+/* --- TARJETA CONTENEDORA DE CADA SECCIÓN (60% Blanco) --- */
+.seccion-panel {
+  display: none;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: var(--sombra);
+}
+
+.seccion-panel.visible {
+  display: block;
+}
+
+.cabecera-seccion {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gris-suave);
+}
+
+.cabecera-seccion h2 {
+  font-size: 1.3rem;
+  color: var(--verde-oscuro);
+  margin-bottom: 4px;
+}
+
+.cabecera-seccion p {
+  font-size: 0.94rem;
+  color: var(--gris-texto);
+}
+
+/* --- SEGMENTO 1: CULTIVOS POR TEMPORADA --- */
+.grid-cultivos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card-cultivo {
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-top: 5px solid var(--verde-principal);
+  border-radius: 10px;
+  padding: 18px;
+  transition: transform 0.2s;
+}
+
+.card-cultivo:hover {
+  transform: translateY(-2px);
+}
+
+.card-cultivo h3 {
+  font-size: 1.08rem;
+  color: var(--verde-oscuro);
+  margin-bottom: 12px;
+}
+
+.fila-dato {
+  background-color: var(--blanco-fondo);
+  border: 1px solid var(--gris-suave);
+  border-radius: 7px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  font-size: 0.91rem;
+}
+
+.fila-dato strong {
+  color: var(--verde-principal);
+}
+
+/* --- SEGMENTO 1: GALERÍA DE 6 PLANTAS + FICHA INFERIOR --- */
+.grid-plantas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.card-planta {
+  background-color: var(--blanco);
+  border: 2px solid var(--gris-borde);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card-planta:hover {
+  border-color: var(--verde-medio);
+  transform: translateY(-3px);
+}
+
+.card-planta.seleccionada {
+  border-color: var(--verde-principal);
+  box-shadow: 0 6px 16px rgba(46, 125, 50, 0.18);
+}
+
+.card-planta img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--gris-suave);
+}
+
+.card-planta-titulo {
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--texto);
+  background-color: var(--blanco);
+}
+
+.card-planta.seleccionada .card-planta-titulo {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+}
+
+.ficha-planta-detalle {
+  background-color: var(--verde-suave);
+  border: 1px solid var(--verde-borde);
+  border-left: 6px solid var(--verde-principal);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ficha-planta-detalle img {
+  width: 110px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--blanco);
+  flex-shrink: 0;
+}
+
+.ficha-planta-detalle h3 {
+  color: var(--verde-oscuro);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.ficha-planta-detalle p {
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
+/* --- SEGMENTO 1: DÍAS DE VISITA Y GRÁFICO --- */
+.grid-dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.dia-btn {
+  padding: 13px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--gris-borde);
+  background-color: var(--gris-suave);
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dia-btn:hover {
+  border-color: var(--verde-principal);
+}
+
+.dia-btn.marcado {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border-color: var(--verde-principal);
+}
+
+.panel-grafico {
+  background-color: var(--blanco-fondo);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.panel-grafico h3 {
+  color: var(--verde-oscuro);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.contenedor-barras {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 180px;
+  padding-top: 24px;
+  margin-top: 16px;
+  border-bottom: 2px solid var(--gris-borde);
+}
+
+.barra-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20%;
+}
+
+.barra-valor {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  margin-bottom: 6px;
+}
+
+.barra-relleno {
+  width: 48px;
+  background-color: var(--verde-medio);
+  border-radius: 8px 8px 0 0;
+  transition: height 0.35s ease;
+  min-height: 10px;
+}
+
+.barra-relleno.destacada {
+  background-color: var(--verde-oscuro);
+}
+
+.barra-etiqueta {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--texto);
+  text-align: center;
+}
+
+/* --- TABLAS ORDENADAS (SEGMENTO 2 Y SEGMENTO 3) --- */
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--gris-borde);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--blanco);
+}
+
+thead th {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--gris-suave);
+  font-size: 0.93rem;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--blanco-fondo);
+}
+
+.pill-verde {
+  display: inline-block;
+  background-color: var(--verde-suave);
+  color: var(--verde-oscuro);
+  border: 1px solid var(--verde-borde);
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* --- SEGMENTO 2: CÍRCULO INFERIOR DE CONSULTAS IA --- */
+.btn-circulo-ia {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: 3px solid var(--blanco);
+  box-shadow: 0 6px 18px rgba(27, 94, 32, 0.32);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  gap: 2px;
+  z-index: 200;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-circulo-ia:hover {
+  background-color: var(--verde-oscuro);
+  transform: scale(1.05);
+}
+
+.caja-chat-ia {
+  position: fixed;
+  bottom: 118px;
+  right: 24px;
+  width: 340px;
+  max-width: calc(100vw - 48px);
+  background-color: var(--blanco);
+  border: 2px solid var(--verde-principal);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 200;
+}
+
+.caja-chat-ia.abierta {
+  display: flex;
+}
+
+.chat-top {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.chat-cuerpo {
+  height: 240px;
+  overflow-y: auto;
+  padding: 14px;
+  background-color: var(--blanco-fondo);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.burbuja-ia {
+  background-color: var(--verde-suave);
+  border: 1px solid var(--verde-borde);
+  color: var(--texto);
+  padding: 9px 12px;
+  border-radius: 10px;
+  align-self: flex-start;
+  max-width: 88%;
+}
+
+.burbuja-user {
+  background-color: var(--gris-suave);
+  color: var(--texto);
+  padding: 9px 12px;
+  border-radius: 10px;
+  align-self: flex-end;
+  max-width: 88%;
+}
+
+.chat-pie {
+  display: flex;
+  padding: 10px;
+  gap: 8px;
+  background-color: var(--blanco);
+  border-top: 1px solid var(--gris-borde);
+}
+
+.chat-pie input {
+  flex: 1;
+  padding: 9px 11px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  outline: none;
+}
+
+.chat-pie button {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --- SEGMENTO 3: TAREAS DISPONIBLES, DÍAS Y HORARIO PRIVADO --- */
+.barra-identificacion {
+  background-color: var(--gris-suave);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.barra-identificacion input {
+  padding: 9px 13px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  background-color: var(--blanco);
+  min-width: 230px;
+}
+
+.lista-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarea-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--gris-borde);
+}
+
+.tarea-card.disponible {
+  background-color: var(--verde-suave);
+  border-color: var(--verde-borde);
+}
+
+.tarea-card.no-disponible {
+  background-color: var(--gris-suave);
+  color: var(--gris-inactivo);
+}
+
+.btn-accion-verde {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-accion-verde:hover {
+  background-color: var(--verde-oscuro);
+}
+
+.etiqueta-asignado {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.form-registro-dia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  background-color: var(--blanco-fondo);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.form-registro-dia input,
+.form-registro-dia select {
+  padding: 10px 12px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  background-color: var(--blanco);
+  font-size: 0.93rem;
+}
+
+.aviso-privado {
+  background-color: var(--gris-suave);
+  border-left: 5px solid var(--verde-principal);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+}
+
+/* --- RESPONSIVE CELULAR (MENÚ HAMBURGUESA) --- */
+@media (max-width: 768px) {
+  .btn-hamburguesa {
+    display: flex;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-index {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--gris-suave);
+  }
+
+  .nav-index.abierto {
+    display: flex;
+  }
+
+  .menu-largo {
+    display: none;
+    flex-direction: column;
+  }
+
+  .menu-largo.abierto {
+    display: flex;
+  }
+
+  .tab-btn {
+    border-right: none;
+    border-bottom: 1px solid var(--verde-borde);
+    justify-content: flex-start;
+  }
+
+  .grid-plantas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ficha-planta-detalle {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid-dias-semana {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

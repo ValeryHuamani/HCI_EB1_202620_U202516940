@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal | Mantenimiento</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="header-bar">
+    <div class="header-inner">
+      <div class="marca">
+        <div class="logo-circulo">🌿</div>
+        <div>
+          <h1>HUERTO VECINAL</h1>
+          <p>Segmento 1 · Equipo de Mantenimiento</p>
+        </div>
+      </div>
+
+      <button class="btn-hamburguesa" onclick="toggleMenuHamburguesa()" aria-label="Menú">☰</button>
+
+      <nav class="nav-index" id="navIndex">
+        <a href="index.html" class="nav-link activo">1. Mantenimiento</a>
+        <a href="index2.html" class="nav-link">2. Con Experiencia</a>
+        <a href="index3.html" class="nav-link">3. Disponibilidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="buscador-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Buscar cultivos, plantas o días de visita..." onkeyup="buscarEnPagina(this.value)">
+    </div>
+
+    <div class="menu-largo" id="menuLargo">
+      <button class="tab-btn activa" onclick="abrirSeccion('secCultivos', this)">🌾 Cultivos</button>
+      <button class="tab-btn" onclick="abrirSeccion('secPlantas', this)">🪴 Plantas</button>
+      <button class="tab-btn" onclick="abrirSeccion('secVisitas', this)">📅 Días de Visita</button>
+    </div>
+
+    <!-- OPCIÓN 1: CULTIVOS -->
+    <section id="secCultivos" class="seccion-panel visible">
+      <div class="cabecera-seccion">
+        <h2>Cultivos por Temporada</h2>
+        <p>Espacio, tiempo y recursos necesarios para cuidar cada cultivo del terreno comunitario.</p>
+      </div>
+
+      <div class="grid-cultivos">
+        <article class="card-cultivo filtrable">
+          <h3>🍅 Tomate (Primavera - Verano)</h3>
+          <div class="fila-dato"><strong>Espacio:</strong> 50 cm entre cada planta en zona soleada.</div>
+          <div class="fila-dato"><strong>Tiempo:</strong> 75 a 85 días desde la siembra hasta la cosecha.</div>
+          <div class="fila-dato"><strong>Recursos:</strong> Tierra abonada, estaca de madera, cuerda suave y riego cada 2 días.</div>
+        </article>
+
+        <article class="card-cultivo filtrable">
+          <h3>🥬 Lechuga (Todo el Año)</h3>
+          <div class="fila-dato"><strong>Espacio:</strong> 25 cm entre plantas; ideal para bordes y camas bajas.</div>
+          <div class="fila-dato"><strong>Tiempo:</strong> 45 a 55 días para comenzar a cortar hojas frescas.</div>
+          <div class="fila-dato"><strong>Recursos:</strong> Semisombra, tierra suelta, compost ligero y riego frecuente.</div>
+        </article>
+
+        <article class="card-cultivo filtrable">
+          <h3>🥕 Zanahoria (Otoño - Invierno)</h3>
+          <div class="fila-dato"><strong>Espacio:</strong> 10 cm entre raíces y al menos 25 cm de profundidad de tierra.</div>
+          <div class="fila-dato"><strong>Tiempo:</strong> 70 a 80 días para alcanzar buen tamaño.</div>
+          <div class="fila-dato"><strong>Recursos:</strong> Tierra blanda sin piedras, semillas y riego suave sin charcos.</div>
+        </article>
+
+        <article class="card-cultivo filtrable">
+          <h3>🌼 Ornamentales (Todo el Año)</h3>
+          <div class="fila-dato"><strong>Espacio:</strong> 35 cm alrededor de cada mata en los bordes del huerto.</div>
+          <div class="fila-dato"><strong>Tiempo:</strong> 60 días para floración continua y atracción de abejas.</div>
+          <div class="fila-dato"><strong>Recursos:</strong> Sol directo, tijera limpia para flores secas y riego moderado.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OPCIÓN 2: PLANTAS (6 IMÁGENES CLICABLES + FICHA ABAJO) -->
+    <section id="secPlantas" class="seccion-panel">
+      <div class="cabecera-seccion">
+        <h2>Plantas Comestibles y Ornamentales</h2>
+        <p>Haz clic en cualquiera de las 6 plantas para ver abajo su nombre y sus indicaciones de cuidado.</p>
+      </div>
+
+      <div class="grid-plantas">
+        <div class="card-planta seleccionada filtrable" onclick="mostrarInfoPlanta('tomate', this)">
+          <img src="img/tomate.png" alt="Tomate de Huerto">
+          <div class="card-planta-titulo">Tomate de Huerto</div>
+        </div>
+
+        <div class="card-planta filtrable" onclick="mostrarInfoPlanta('lechuga', this)">
+          <img src="img/lechuga.png" alt="Lechuga Crespa">
+          <div class="card-planta-titulo">Lechuga Crespa</div>
+        </div>
+
+        <div class="card-planta filtrable" onclick="mostrarInfoPlanta('zanahoria', this)">
+          <img src="img/zanahoria.png" alt="Zanahoria">
+          <div class="card-planta-titulo">Zanahoria</div>
+        </div>
+
+        <div class="card-planta filtrable" onclick="mostrarInfoPlanta('albahaca', this)">
+          <img src="img/albahaca.png" alt="Albahaca Aromática">
+          <div class="card-planta-titulo">Albahaca Aromática</div>
+        </div>
+
+        <div class="card-planta filtrable" onclick="mostrarInfoPlanta('lavanda', this)">
+          <img src="img/lavanda.png" alt="Lavanda Ornamental">
+          <div class="card-planta-titulo">Lavanda Ornamental</div>
+        </div>
+
+        <div class="card-planta filtrable" onclick="mostrarInfoPlanta('calendula', this)">
+          <img src="img/calendula.png" alt="Caléndula Ornamental">
+          <div class="card-planta-titulo">Caléndula Ornamental</div>
+        </div>
+      </div>
+
+      <div id="fichaPlantaDetalle" class="ficha-planta-detalle">
+        <img src="img/tomate.png" alt="Tomate de Huerto">
+        <div>
+          <h3>🌱 Tomate de Huerto</h3>
+          <p><strong>Indicaciones de cuidado:</strong> Necesita sol directo al menos 6 horas al día. Regar en la base cada 2 días sin mojar las hojas y colocar una estaca para sostener sus ramas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPCIÓN 3: DÍAS DE VISITA + GRÁFICO SEMANAL -->
+    <section id="secVisitas" class="seccion-panel">
+      <div class="cabecera-seccion">
+        <h2>Días de Visita al Huerto</h2>
+        <p>Marca los días de la semana en los que estuviste presente para actualizar tu gráfico semanal.</p>
+      </div>
+
+      <div id="gridDiasVisita" class="grid-dias-semana"></div>
+
+      <div class="panel-grafico">
+        <h3>📊 Frecuencia de Visitas por Semana</h3>
+        <p id="textoFrecuenciaSemanal" style="font-size:0.93rem; color:var(--gris-texto);"></p>
+        <div id="contenedorBarras" class="contenedor-barras"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

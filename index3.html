@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal | Disponibilidad de Tiempo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="header-bar">
+    <div class="header-inner">
+      <div class="marca">
+        <div class="logo-circulo">🌿</div>
+        <div>
+          <h1>HUERTO VECINAL</h1>
+          <p>Segmento 3 · Personas con Disponibilidad de Tiempo</p>
+        </div>
+      </div>
+
+      <button class="btn-hamburguesa" onclick="toggleMenuHamburguesa()" aria-label="Menú">☰</button>
+
+      <nav class="nav-index" id="navIndex">
+        <a href="index.html" class="nav-link">1. Mantenimiento</a>
+        <a href="index2.html" class="nav-link">2. Con Experiencia</a>
+        <a href="index3.html" class="nav-link activo">3. Disponibilidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="buscador-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Buscar tareas o días en mi horario..." onkeyup="buscarEnPagina(this.value)">
+    </div>
+
+    <div class="menu-largo" id="menuLargo">
+      <button class="tab-btn activa" onclick="abrirSeccion('secTareasS3', this)">✅ Tareas Disponibles</button>
+      <button class="tab-btn" onclick="abrirSeccion('secDiasS3', this)">📆 Días Disponibles</button>
+      <button class="tab-btn" onclick="abrirSeccion('secHorarioS3', this)">🕒 Visualización de Disponibilidad</button>
+    </div>
+
+    <!-- OPCIÓN 1: TAREAS DISPONIBLES -->
+    <section id="secTareasS3" class="seccion-panel visible">
+      <div class="cabecera-seccion">
+        <h2>Tareas Disponibles</h2>
+        <p>Las tareas en verde están disponibles y las grises no están disponibles. Escribe tu nombre y marca la tarea que realizarás.</p>
+      </div>
+
+      <div class="barra-identificacion">
+        <label for="nombreUsuarioS3"><strong>Tu nombre:</strong></label>
+        <input type="text" id="nombreUsuarioS3" placeholder="Escribe tu nombre aquí">
+      </div>
+
+      <div id="contenedorTareasS3" class="lista-tareas"></div>
+    </section>
+
+    <!-- OPCIÓN 2: DÍAS DISPONIBLES (CONECTADO CON LÍDERES DEL SEGMENTO 2) -->
+    <section id="secDiasS3" class="seccion-panel">
+      <div class="cabecera-seccion">
+        <h2>Días Disponibles</h2>
+        <p>Marca el día, fecha y hora en que puedes asistir junto con tu nombre para que aparezca directamente a los líderes del Segmento 2.</p>
+      </div>
+
+      <div class="form-registro-dia">
+        <input type="text" id="regNombreS3" placeholder="Tu nombre completo">
+        <select id="regDiaS3">
+          <option value="Lunes">Lunes</option>
+          <option value="Martes">Martes</option>
+          <option value="Miércoles">Miércoles</option>
+          <option value="Jueves">Jueves</option>
+          <option value="Viernes">Viernes</option>
+          <option value="Sábado">Sábado</option>
+          <option value="Domingo">Domingo</option>
+        </select>
+        <input type="date" id="regFechaS3" value="2026-12-14">
+        <input type="text" id="regHoraS3" placeholder="Hora (Ej. 09:00 - 11:00)">
+        <button type="button" class="btn-accion-verde" onclick="guardarDiaDisponibleS3()">Enviar a Líderes</button>
+      </div>
+
+      <p id="confirmacionLideres" style="color:var(--verde-oscuro); font-weight:700;"></p>
+    </section>
+
+    <!-- OPCIÓN 3: VISUALIZACIÓN PRIVADA DE MI HORARIO -->
+    <section id="secHorarioS3" class="seccion-panel">
+      <div class="cabecera-seccion">
+        <h2>Visualización de Disponibilidad</h2>
+        <p>Consulta el horario que registraste con tu nombre.</p>
+      </div>
+
+      <div class="aviso-privado">
+        🔒 <strong>Horario privado (<span id="nombrePrivadoActivo">Sin identificar</span>):</strong> Aquí solo puedes ver tus propios horarios registrados. No puedes ver los horarios de los demás participantes; únicamente los líderes del Segmento 2 visualizan todos.
+      </div>
+
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoMiHorario"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
